@@ -414,7 +414,7 @@ wheels = [
 
 [[package]]
 name = "holon-types"
-version = "0.0.1.dev88"
+version = "0.0.1.dev116"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mcp" },
@@ -423,10 +423,10 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/20/e7/834333857ac1d101b7de9cfe9d351aba3d40873451a2ab577d4ae1040902/holon_types-0.0.1.dev88-py3-none-macosx_13_0_arm64.whl", hash = "sha256:d555d0aff4f531e9653106e71cd2519ad7ef6264804eeed82de9d8fd42436d2f", size = 19292857, upload-time = "2026-12-01T20:07:22.108Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/69/eb6f9f3d968fca602b3fa2e74224d5c4cf60730b0d31743a6fd3a0bd7b8a/holon_types-0.0.1.dev88-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:2d0a9a7498d3c669b35b76c9757362208a7f7450f073b8f65581e5044a9cf405", size = 19998048, upload-time = "2026-12-01T20:07:25.217Z" },
-    { url = "https://files.pythonhosted.org/packages/ea/8d/91e471945e24dfa85e21dc1f82687bd87bef014849d213a0cb6e5ce85077/holon_types-0.0.1.dev88-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_2_aarch64.whl", hash = "sha256:b2ff82695699799d0ff3fa24a4ef4c4cbd1afb22a547930c6b2448ef098b2a34", size = 18843226, upload-time = "2026-12-01T20:07:28.343Z" },
-    { url = "https://files.pythonhosted.org/packages/09/98/fcdb5de3561b5e718b7946a48326eec6cde9c5500d9376213be58ef5dbf3/holon_types-0.0.1.dev88-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.musllinux_1_2_x86_64.whl", hash = "sha256:ec608816e4680486e5a3216f0a138d394c93595e66bc00a1481c9a2d721fea55", size = 19815163, upload-time = "2026-12-01T20:07:31.227Z" },
+    { url = "https://files.pythonhosted.org/packages/42/cc/bd347c9f00b1fbd102426d57de687e7aaf79fd14b87c317dea5f0e58281a/holon_types-0.0.1.dev116-py3-none-macosx_13_0_arm64.whl", hash = "sha256:e06aa0c0d0fe274f9e10262e9f0197b7aeab6b72ca4ae3439664a67601e1e482", size = 18456307, upload-time = "2026-12-18T03:38:11.912Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/b3/40bc0c8ddd59378a2f430cff1adf988ab337016c72f3f57571d33728f5de/holon_types-0.0.1.dev116-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:6c8d7990455068ec349d1e58d1760a0a894d4d2d5c3bcd7805bb6c29f9813ff9", size = 19120188, upload-time = "2026-12-18T03:38:16.903Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/ae/11b9cd6e934a08aae70d6c210c5a03cbd88e2036b79818fac58a5a7cfd16/holon_types-0.0.1.dev116-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_2_aarch64.whl", hash = "sha256:c4a145d673f22ab12c6b48b078a877b25717d76cdcbf607698b7a92f57e1f585", size = 18535781, upload-time = "2026-12-18T03:38:22.254Z" },
+    { url = "https://files.pythonhosted.org/packages/72/99/a275c442d6f95a156f229ffb32a50f6b99f9f9c1f7d1bb58cd658a68e430/holon_types-0.0.1.dev116-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.musllinux_1_2_x86_64.whl", hash = "sha256:3929ff60d062d79a9247cdcf02b3b0aad565b6fe8831853d0dd72d4b4bf52329", size = 19523024, upload-time = "2026-12-18T03:38:26.035Z" },
 ]
 
 [[package]]
@@ -1137,7 +1137,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "holon-types", specifier = "==0.0.1.dev88" }]
+dev = [{ name = "holon-types", specifier = "==0.0.1.dev116" }]
 
 [[package]]
 name = "typing-extensions"

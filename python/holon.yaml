@@ -1,5 +1,0 @@
-apps:
-  - name: chat
-    path: chat
-    access:
-      server: {}

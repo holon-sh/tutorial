@@ -16,8 +16,8 @@ jobs:
           node-version: "22"
       - name: Install the Holon CLI
         env:
-          VERSION: 0.0.1-dev.88
-          SHA256: 2beaf4d07f8a0cb8d7dd5e52a21e0b86160427598a318989a168550bccaa12b1
+          VERSION: 0.0.1-dev.116
+          SHA256: 156b9f34dab741a5e66c90fba693d2f6259a95c35ebcb221ee5eed690203886f
         run: |
           archive="$RUNNER_TEMP/holon.tar.gz"
           curl --fail --silent --show-error --location --output "$archive" \
@@ -28,8 +28,8 @@ jobs:
           echo "$RUNNER_TEMP/holon" >> "$GITHUB_PATH"
       - run: |
           npm install --prefix chat
-          holon types generate
-          holon check
+          holon types generate chat
+          holon check chat
           npm run build --prefix chat
         working-directory: typescript
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -40,7 +40,7 @@ jobs:
           source .venv/bin/activate
           pip install ./chat mypy==2.4.0
           npm install --prefix chat
-          holon types generate
-          holon check
+          holon types generate chat
+          holon check chat
           npm run build --prefix chat
         working-directory: python
