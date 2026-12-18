@@ -28,8 +28,8 @@ jobs:
           echo "$RUNNER_TEMP/holon" >> "$GITHUB_PATH"
       - run: |
           npm install --prefix chat
-          holon types generate
-          holon check
+          holon types generate chat
+          holon check chat
           npm run build --prefix chat
         working-directory: typescript
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -40,7 +40,7 @@ jobs:
           source .venv/bin/activate
           pip install ./chat mypy==2.4.0
           npm install --prefix chat
-          holon types generate
-          holon check
+          holon types generate chat
+          holon check chat
           npm run build --prefix chat
         working-directory: python
