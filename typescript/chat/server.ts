@@ -7,7 +7,6 @@ const app = new App({
   page: new URL("./dist/", import.meta.url),
   capabilities: { resources: { subscribe: true } },
   handler: { legacy: "reject" },
-  openTelemetry: true,
   setup: (server) => {
     server.registerResource("Messages", messagesUri, messagesResource, () => ({
       contents: [
