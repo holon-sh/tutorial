@@ -70,6 +70,7 @@ form.addEventListener("submit", async (event) => {
 });
 
 if (app.view) {
+  document.documentElement.dataset.mcpApp = "";
   app.view.addEventListener(
     "toolresult",
     () => void messages.read().then(render, show),
