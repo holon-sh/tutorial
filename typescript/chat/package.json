@@ -9,15 +9,14 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@modelcontextprotocol/ext-apps": "^2.0.4",
-    "@modelcontextprotocol/server": "2.3.1",
-    "holon-sh": "^0.0.1-dev.56",
-    "holon-ui": "^0.0.1-dev.32",
+    "@modelcontextprotocol/server": "2.6.0",
+    "holon-sh": "^0.0.1-dev.94",
+    "holon-ui": "^0.0.1-dev.37",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "26.6.4",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vite": "8.3.3"
   },
   "imports": {

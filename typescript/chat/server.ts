@@ -1,57 +1,40 @@
-import { readFile } from "node:fs/promises";
-import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
-import { RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
+import { App } from "holon-sh/app";
 import { ChatStore } from "./store.ts";
-import { tools, result, messagesUri, messagesResource } from "./tools.ts";
+import { messagesResource, messagesUri, type Snapshot } from "./tools.ts";
 
-export const frontend = new URL("./dist/web/", import.meta.url);
-const resourceUri = "ui://chat/app.html";
 const chat = new ChatStore();
-
-export function createServer() {
-  const server = new McpServer(
-    { name: "io.github.holon-sh/tutorial-chat", version: "1.0.0" },
-    { capabilities: { resources: { subscribe: true } } },
-  );
-  server.registerResource("Messages", messagesUri, messagesResource, () => ({
-    contents: [
-      {
-        uri: messagesUri,
-        mimeType: "application/json",
-        text: JSON.stringify({ messages: chat.list() }),
-      },
-    ],
-  }));
-  server.registerTool(
-    "list_messages",
-    { ...tools.list_messages, _meta: { ui: { resourceUri } } },
-    () => result(chat.list()),
-  );
-  //#region send-message-handler
-  server.registerTool("send_message", tools.send_message, (input) => {
-    const messages = chat.send(input);
-    handler.notify.resourceUpdated(messagesUri);
-    return result(messages);
-  });
-  //#endregion send-message-handler
-  server.registerResource(
-    "Chat",
-    resourceUri,
-    { mimeType: RESOURCE_MIME_TYPE },
-    async () => ({
+const app = new App({
+  page: new URL("./dist/", import.meta.url),
+  capabilities: { resources: { subscribe: true } },
+  handler: { legacy: "reject" },
+  openTelemetry: true,
+  setup: (server) => {
+    server.registerResource("Messages", messagesUri, messagesResource, () => ({
       contents: [
         {
-          uri: resourceUri,
-          mimeType: RESOURCE_MIME_TYPE,
-          text: (
-            await readFile(new URL("./dist/mcp/index.html", import.meta.url), "utf8")
-          ).replace("<html", "<html data-mcp-app"),
+          uri: messagesUri,
+          mimeType: "application/json",
+          text: JSON.stringify({ messages: chat.list() }),
         },
       ],
-    }),
-  );
-  return server;
-}
+    }));
+  },
+});
+export default app;
 
-const handler = createMcpHandler(createServer, { legacy: "reject" });
-export default handler;
+/** Read the shared conversation and open its interactive view. */
+export const list_messages = app.fn.read(
+  (): Snapshot => ({ messages: chat.list() }),
+  { page: true },
+);
+
+//#region send-message-handler
+/** Send a message to the shared conversation. The author is a display name, not a verified identity. */
+export const send_message = app.fn.write(
+  (input: { author: { name: string }; text: string }): Snapshot => {
+    const messages = chat.send(input);
+    app.notify.resourceUpdated(messagesUri);
+    return { messages };
+  },
+);
+//#endregion send-message-handler
