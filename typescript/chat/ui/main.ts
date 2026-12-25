@@ -10,7 +10,7 @@ const author = document.querySelector<HTMLInputElement>("#author")!;
 const status = document.querySelector<HTMLElement>("#status")!;
 const list = document.querySelector<HTMLUListElement>("#messages")!;
 const empty = document.querySelector<HTMLElement>("#empty")!;
-const app = await connect();
+const { app, view } = await connect();
 const messages = app.resources["chat://messages"];
 
 function render({ messages, viewer }: Snapshot) {
@@ -55,7 +55,7 @@ form.addEventListener("submit", async (event) => {
   send.disabled = true;
   status.textContent = "";
   try {
-    await app.tools.send_message({
+    await app.send_message({
       author: { name: author.value },
       text: message.value,
     });
@@ -69,17 +69,17 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-if (app.view) {
+if (view) {
   document.documentElement.dataset.mcpApp = "";
-  app.view.addEventListener(
+  view.addEventListener(
     "toolresult",
     () => void messages.read().then(render, show),
   );
-  app.view.onhostcontextchanged = (context) => {
+  view.onhostcontextchanged = (context) => {
     if (context.theme)
       document.documentElement.style.colorScheme = context.theme;
   };
-  app.view.onteardown = () => ({});
+  view.onteardown = () => ({});
   await messages.read().then(render, show);
 } else {
   void app.resources["chat://messages"].watch(render).catch(show);
