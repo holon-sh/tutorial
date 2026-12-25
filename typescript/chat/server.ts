@@ -35,5 +35,6 @@ export const send_message = app.fn.write(
     app.notify.resourceUpdated(messagesUri);
     return { messages };
   },
+  { destructive: false },
 );
 //#endregion send-message-handler
