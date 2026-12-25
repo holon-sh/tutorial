@@ -32,6 +32,12 @@ jobs:
           holon check chat
           npm run build --prefix chat
         working-directory: typescript
+      - run: |
+          npm install --prefix chat
+          holon types generate chat
+          holon check chat
+          npm run build --prefix chat
+        working-directory: go
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.13"
