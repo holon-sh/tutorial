@@ -1,43 +1,24 @@
 from pathlib import Path
 
-from mcp.server.apps import APP_MIME_TYPE
-from mcp.server.mcpserver import Context, MCPServer
-from mcp.types import ToolAnnotations
+from holon.app import App
+from mcp.server.mcpserver import Context
 from pydantic import TypeAdapter
 
 from store import ChatStore
 from tools import AuthorName, Snapshot, messages_uri
 
-frontend = Path(__file__).parent / "dist/web"
-resource_uri = "ui://chat/app.html"
 chat = ChatStore()
-
-server = MCPServer("io.github.holon-sh/tutorial-chat", version="1.0.0")
-
-
-@server.resource(
-    messages_uri,
-    name="Messages",
-    mime_type="application/json",
-    meta={"sh.holon/outputSchema": TypeAdapter(Snapshot).json_schema()},
-)
-def read_messages() -> Snapshot:
-    return {"messages": chat.messages}
+app = App(page=Path(__file__).parent / "dist")
 
 
-@server.tool(
-    annotations=ToolAnnotations(read_only_hint=True),
-    meta={"ui": {"resourceUri": resource_uri}},
-)
+@app.fn.read(page=True)
 def list_messages() -> Snapshot:
     """Read the shared conversation and open its interactive view."""
     return {"messages": chat.messages}
 
 
 # region send-message-handler
-@server.tool(
-    annotations=ToolAnnotations(destructive_hint=False),
-)
+@app.fn.write(destructive=False)
 async def send_message(author: AuthorName, text: str, ctx: Context) -> Snapshot:
     """Send a message to the shared conversation.
 
@@ -51,10 +32,11 @@ async def send_message(author: AuthorName, text: str, ctx: Context) -> Snapshot:
 # endregion send-message-handler
 
 
-@server.resource(
-    resource_uri,
-    name="Chat",
-    mime_type=APP_MIME_TYPE,
+@app.server.resource(
+    messages_uri,
+    name="Messages",
+    mime_type="application/json",
+    meta={"sh.holon/outputSchema": TypeAdapter(Snapshot).json_schema()},
 )
-def read_app() -> str:
-    return (Path(__file__).parent / "dist/mcp/index.html").read_text()
+def read_messages() -> Snapshot:
+    return {"messages": chat.messages}
