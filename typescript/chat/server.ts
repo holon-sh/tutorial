@@ -1,4 +1,4 @@
-import { App } from "holon-sh/app";
+import { App } from "holon-sh";
 import { ChatStore } from "./store.ts";
 import { messagesResource, messagesUri, type Snapshot } from "./tools.ts";
 
