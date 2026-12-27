@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { ToolError } from "holon-sh/app";
+import { ToolError } from "holon-sh";
 import type { Message } from "./tools.ts";
 
 export class ChatStore {

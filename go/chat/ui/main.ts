@@ -82,5 +82,10 @@ if (view) {
   view.onteardown = () => ({});
   await messages.read().then(render, show);
 } else {
-  void app.resources["chat://messages"].watch(render).catch(show);
+  try {
+    for await (const snapshot of app.resources["chat://messages"].watch())
+      render(snapshot);
+  } catch (error) {
+    show(error);
+  }
 }

@@ -12,7 +12,7 @@ import (
 
 var (
 	chat ChatStore
-	app  = holon.MustNewApp(holon.AppConfig{PageDir: "dist"})
+	app  = holon.NewApp(holon.AppConfig{PageDir: "dist"})
 )
 
 func readMessages(
@@ -33,15 +33,15 @@ func notifyMessages(ctx context.Context) {
 	app.Server().ResourceUpdated(ctx, &mcp.ResourceUpdatedNotificationParams{URI: messagesURI})
 }
 
-func listMessages(_ context.Context, _ holon.NoInput) (Snapshot, error) {
+func listMessages(_ context.Context, _ struct{}) (Snapshot, error) {
 	return Snapshot{Messages: chat.List()}, nil
 }
 
 var ListMessages = app.Fn.Read(
+	"list_messages",
 	"Read the shared conversation and open its interactive view.",
 	listMessages,
-	holon.WithName("list_messages"), holon.WithPage(),
-)
+).Page()
 
 type NewMessage struct {
 	Author struct {
@@ -52,7 +52,7 @@ type NewMessage struct {
 
 // #region send-message-handler
 
-func sendMessage(ctx holon.WriteContext, in NewMessage) (Snapshot, error) {
+func sendMessage(ctx context.Context, in NewMessage) (Snapshot, error) {
 	messages := chat.Send(Author{Name: in.Author.Name}, in.Text)
 	notifyMessages(ctx)
 	return Snapshot{Messages: messages}, nil
@@ -61,10 +61,10 @@ func sendMessage(ctx holon.WriteContext, in NewMessage) (Snapshot, error) {
 // #endregion send-message-handler
 
 var SendMessage = app.Fn.Write(
+	"send_message",
 	"Send a message to the shared conversation. The author is a display name, not a verified identity.",
 	sendMessage,
-	holon.WithName("send_message"), holon.WithNonDestructive(),
-)
+).NonDestructive()
 
 func main() {
 	schema, err := jsonschema.For[Snapshot](nil)
