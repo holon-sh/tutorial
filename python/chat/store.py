@@ -1,6 +1,6 @@
 from uuid import uuid4
 
-from mcp.server.mcpserver.exceptions import ToolError
+from holon.app import ToolError
 
 from tools import Message, NewMessage
 
