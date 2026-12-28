@@ -8,8 +8,8 @@ github.com/google/jsonschema-go v0.4.4 h1:k03Le9wYXSzMRJZB4BoxSAKSj74rfP6iSLQpxA
 github.com/google/jsonschema-go v0.4.4/go.mod h1:r5quNTdLOYEz95Ru18zA0ydNbBuYoo9tgaYcxEYhJVE=
 github.com/holon-sh/protocol v0.0.1-dev.26.0.20261225075210-2ad29b9046d5 h1:m3rk5+uCzrMk00YpV0Nl72/GSEMn6LvcPBCwXJBNsTI=
 github.com/holon-sh/protocol v0.0.1-dev.26.0.20261225075210-2ad29b9046d5/go.mod h1:evk5shdLw43mGrC3s5hg1HLXc1CbieOYRccFy5NgRVI=
-github.com/holon-sh/sdk-go v0.0.1-dev.25 h1:fwGK1g+wdXr3jBRkgVzwhcd5HncihgnkhYTsY+hw2pI=
-github.com/holon-sh/sdk-go v0.0.1-dev.25/go.mod h1:qzfnDZ1B43WypplGCsx6P+H3EoUELYhqo5CFsepiRls=
+github.com/holon-sh/sdk-go v0.0.1-dev.31 h1:sPM7GrLxdH/7MZCSdew09EjfLppClMPcqOg2exZBlsA=
+github.com/holon-sh/sdk-go v0.0.1-dev.31/go.mod h1:qzfnDZ1B43WypplGCsx6P+H3EoUELYhqo5CFsepiRls=
 github.com/modelcontextprotocol/go-sdk v1.9.1 h1:rNIV7/c0NLIZpknHmxmdQsl8APoJOUpH/L+vf0NChvI=
 github.com/modelcontextprotocol/go-sdk v1.9.1/go.mod h1:dL7u98E/zjJTGzEq+j30jQ8K2k1mb6LeAH4inEcSGts=
 github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 h1:1EYB5IzjZawrrnELUi78f9fPu57HuXjmddZPjrls/28=
