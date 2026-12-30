@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
     "python_full_version >= '3.15'",
@@ -394,7 +394,7 @@ wheels = [
 
 [[package]]
 name = "holon-sh"
-version = "0.0.1.dev159"
+version = "0.0.1.dev169"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx2" },
@@ -407,9 +407,9 @@ dependencies = [
     { name = "starlette" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/25/e3/deca074d4406e6c85ef75789f95c195a09b233e22fcf8c0f4250affc2030/holon_sh-0.0.1.dev159.tar.gz", hash = "sha256:8a6ef18c5200fa90c92b5be847c7a04c63d29b2c973a3f447b2e0e2d5d85be60", size = 110419, upload-time = "2026-12-29T00:34:27.382Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f1/22/6f9f47e636aac3a0e42df0262ecb9f6625b942777c7acc4bcff0a383e823/holon_sh-0.0.1.dev169.tar.gz", hash = "sha256:a94b308e0702977bd85095c85ebc138cc4d7e0b895dfb70c228397810cf48d05", size = 110970, upload-time = "2026-12-30T21:04:07.134Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/33/ccc64eb3f97070954d075ab430449eb18f1673c1631a05f964cf9d9a01bb/holon_sh-0.0.1.dev159-py3-none-any.whl", hash = "sha256:0a8f6107027d2f24a416ca9ca60b6f9bba0d5c3ee1de54267598d63f9495df92", size = 70518, upload-time = "2026-12-29T00:34:26.5Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/70/d60f6c2d51e165fa43a7ff14c116a8c29e8e5cf3c9ba156928956db1b3a4/holon_sh-0.0.1.dev169-py3-none-any.whl", hash = "sha256:1e1a666087309fddf19b245a5659f68df0c97c10f01bfadd64b1efdd99480c02", size = 70742, upload-time = "2026-12-30T21:04:05.98Z" },
 ]
 
 [[package]]
@@ -1135,7 +1135,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "holon-sh", specifier = "==0.0.1.dev159" },
+    { name = "holon-sh", specifier = "==0.0.1.dev169" },
     { name = "mcp", specifier = "==2.4.1" },
 ]
 

@@ -4,13 +4,13 @@ go 1.27.0
 
 require (
 	github.com/google/jsonschema-go v0.4.4
-	github.com/holon-sh/sdk-go v0.0.1-dev.33
+	github.com/holon-sh/sdk-go v0.0.1-dev.34
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 )
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/holon-sh/protocol v0.0.1-dev.26.0.20261228183303-007cba32f612 // indirect
+	github.com/holon-sh/protocol v0.0.1-dev.26.0.20261230210305-04e3179f1325 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
