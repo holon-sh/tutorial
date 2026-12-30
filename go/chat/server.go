@@ -12,7 +12,12 @@ import (
 
 var (
 	chat ChatStore
-	app  = holon.NewApp(holon.AppConfig{PageDir: "dist"})
+	app  = holon.NewApp(holon.AppConfig{
+		Name:        "io.github.holon-sh/tutorial-chat",
+		Version:     "1.0.0",
+		Description: "Holon tutorial chat app",
+		PageDir:     "dist",
+	})
 )
 
 func readMessages(

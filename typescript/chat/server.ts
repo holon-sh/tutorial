@@ -4,6 +4,9 @@ import { messagesResource, messagesUri, type Snapshot } from "./tools.ts";
 
 const chat = new ChatStore();
 const app = new App({
+  name: "io.github.holon-sh/tutorial-chat",
+  version: "1.0.0",
+  description: "Holon tutorial chat app",
   page: new URL("./dist/", import.meta.url),
   capabilities: { resources: { subscribe: true } },
   handler: { legacy: "reject" },

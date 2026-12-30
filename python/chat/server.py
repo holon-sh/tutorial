@@ -8,7 +8,12 @@ from store import ChatStore
 from tools import AuthorName, Snapshot, messages_uri
 
 chat = ChatStore()
-app = App(page=Path(__file__).parent / "dist")
+app = App(
+    "io.github.holon-sh/tutorial-chat",
+    version="1.0.0",
+    description="Holon tutorial chat app",
+    page=Path(__file__).parent / "dist",
+)
 
 
 @app.fn.read(page=True)
