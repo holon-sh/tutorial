@@ -16,8 +16,8 @@ jobs:
           node-version: "22"
       - name: Install the Holon CLI
         env:
-          VERSION: 0.0.1-dev.151
-          SHA256: 35e23fe0b9ee447c6b1d5bfe532d3b36884f46b25f213e6c90b1fcf2a6fdc078
+          VERSION: 0.0.1-dev.158
+          SHA256: 8a8cb4333e83509b3122292c16e6fce364d1f22e4b85dfbd06543e13ca03965a
         run: |
           archive="$RUNNER_TEMP/holon.tar.gz"
           curl --fail --silent --show-error --location --output "$archive" \
