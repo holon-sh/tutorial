@@ -8,7 +8,6 @@ const app = new App({
   version: "1.0.0",
   description: "Holon tutorial chat app",
   page: new URL("./dist/", import.meta.url),
-  capabilities: { resources: { subscribe: true } },
   handler: { legacy: "reject" },
   setup: (server) => {
     server.registerResource("Messages", messagesUri, messagesResource, () => ({
