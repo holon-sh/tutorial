@@ -10,7 +10,7 @@ require (
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/holon-sh/protocol v0.0.1-dev.26.0.20261230210305-04e3179f1325 // indirect
+	github.com/holon-sh/protocol v0.0.1-dev.26.0.20261231022826-da5f1a713e13 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/segmentio/encoding v0.5.4 // indirect
