@@ -1,4 +1,4 @@
-import { ToolCallError, connect } from "#holon-ui";
+import { CallError, connect } from "#holon-ui";
 import type { Resources } from "#holon-ui";
 import "./styles.css";
 
@@ -44,7 +44,7 @@ function describe(error: unknown) {
       ("status" in error && error.status === 403))
   )
     return "You don't have permission to send messages.";
-  if (error instanceof ToolCallError && error.text) return error.text;
+  if (error instanceof CallError && error.text) return error.text;
   return error instanceof Error ? error.message : String(error);
 }
 
