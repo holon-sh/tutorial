@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
-    "holon-sh": "^0.0.1-dev.213",
-    "holon-ui": "^0.0.1-dev.87",
+    "holon-sh": "0.0.1-dev.217",
+    "holon-ui": "^0.0.1-dev.89",
     "zod": "4.6.7"
   },
   "devDependencies": {
