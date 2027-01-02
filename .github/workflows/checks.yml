@@ -16,8 +16,8 @@ jobs:
           node-version: "22"
       - name: Install the Holon CLI
         env:
-          VERSION: 0.0.1-dev.169
-          SHA256: 8753ea7f50ef68f6d213c0a017444131ddb9b642cb9b4b288e08e127abc27ade
+          VERSION: 0.0.1-dev.172
+          SHA256: 4cb0cf3ae36e2bf507204dd2270473dde48b6e9f2e0c1a54a1b394d12c3cf265
         run: |
           archive="$RUNNER_TEMP/holon.tar.gz"
           curl --fail --silent --show-error --location --output "$archive" \
@@ -41,10 +41,11 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.13"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
       - run: |
           python3 -m venv .venv
           source .venv/bin/activate
-          pip install ./chat mypy==2.4.0
+          pip install ./chat
           npm install --prefix chat
           holon types generate chat
           holon check chat
