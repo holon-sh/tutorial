@@ -41,10 +41,11 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.13"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884
       - run: |
           python3 -m venv .venv
           source .venv/bin/activate
-          pip install ./chat mypy==2.4.0
+          pip install ./chat
           npm install --prefix chat
           holon types generate chat
           holon check chat
